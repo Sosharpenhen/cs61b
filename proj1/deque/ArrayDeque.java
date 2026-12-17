@@ -71,7 +71,7 @@ public class ArrayDeque<T> {
         }
         T[] a =  (T[]) new Object[size - 1];
         T b = items[size - 1];
-        System.arraycopy(items, 1, a, 0, size-1);
+        System.arraycopy(items, 0, a, 0, size-1);
         items = a;
         size--;
         return b;
