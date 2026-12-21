@@ -2,19 +2,20 @@ package deque;
 
 import java.util.Iterator;
 
-public class ArrayDeque<T> {
+public class ArrayDeque<T> implements Deque<T> {
     private T[] items;
     private int size;
-    private int front;
-    private int back;
+//    private int front;
+//    private int back;
 
     public ArrayDeque() {
         items = (T[]) new Object[8];
         size = 0;
-        front = 0;
-        back = 0;
+//        front = 0;
+//        back = 0;
     }
 
+    @Override
     public void addFirst(T item) {
         T[] a =  (T[]) new Object[size + 1];
         System.arraycopy(items, 0, a, 1, size);
@@ -23,6 +24,7 @@ public class ArrayDeque<T> {
         size++;
     }
 
+    @Override
     public void addLast(T item) {
         if (size == items.length) {
             T[] a =  (T[]) new Object[size + 1];
@@ -34,14 +36,17 @@ public class ArrayDeque<T> {
         size++;
     }
 
-    public boolean isEmpty() {
-        return size == 0;
-    }
+//    @Override
+//    public boolean isEmpty() {
+//        return size == 0;
+//    }
 
+    @Override
     public int size() {
         return size;
     }
 
+    @Override
     public void printDeque() {
         if (isEmpty()) {
             System.out.println();
@@ -52,7 +57,8 @@ public class ArrayDeque<T> {
         }
         System.out.println();
     }
-    
+
+    @Override
     public T removeFirst() {
         if (size == 0) {
             return null;
@@ -65,6 +71,7 @@ public class ArrayDeque<T> {
         return b;
     }
 
+    @Override
     public T removeLast() {
         if (size == 0) {
             return null;
@@ -77,6 +84,7 @@ public class ArrayDeque<T> {
         return b;
     }
 
+    @Override
     public T get(int index) {
         if (index >= size || index < 0) {
             return null;

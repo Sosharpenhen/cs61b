@@ -2,7 +2,7 @@ package  deque;
 
 import java.util.Iterator;
 
-public class LinkedListDeque<T> {
+public class LinkedListDeque<T> implements Deque<T> {
     private final TNode sentinel;
     private int size;
     public TNode first;
@@ -26,6 +26,7 @@ public class LinkedListDeque<T> {
         size = 0;
     }
 
+    @Override
     public void addFirst(T item) {
         TNode f_node = new TNode(sentinel, item, sentinel.next);
         sentinel.next.prev = f_node;
@@ -33,6 +34,7 @@ public class LinkedListDeque<T> {
         size++;
     }
 
+    @Override
     public void addLast(T item) {
         TNode l_node = new TNode(sentinel.prev, item, sentinel);
         sentinel.prev.next = l_node;
@@ -40,14 +42,17 @@ public class LinkedListDeque<T> {
         size++;
     }
 
-    public boolean isEmpty() {
-        return size == 0;
-    }
+//    @Override
+//    public boolean isEmpty() {
+//        return size == 0;
+//    }
 
+    @Override
     public int size() {
         return size;
     }
 
+    @Override
     public void printDeque() {
         TNode current = sentinel.next;
         while (current != sentinel) {
@@ -57,6 +62,7 @@ public class LinkedListDeque<T> {
         System.out.println('\n');
     }
 
+    @Override
     public T removeFirst() {
         if (size == 0) {
             return null;
@@ -68,6 +74,7 @@ public class LinkedListDeque<T> {
         return a;
     }
 
+    @Override
     public T removeLast() {
         if (size == 0) {
             return null;
@@ -79,6 +86,7 @@ public class LinkedListDeque<T> {
         return a;
     }
 
+    @Override
     public T get(int index) {
         if (index >= size || index < 0) {
             return null;
