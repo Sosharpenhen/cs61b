@@ -17,7 +17,7 @@ public class ArrayDeque<T> {
 
     public void addFirst(T item) {
         T[] a =  (T[]) new Object[size + 1];
-        System.arraycopy(items, 0, a, 0, size);
+        System.arraycopy(items, 0, a, 1, size);
         a[0] =  item;
         items = a;
         size++;
@@ -30,7 +30,7 @@ public class ArrayDeque<T> {
             items = a;
         }
 
-        items[size+1] = item;
+        items[size] = item;
         size++;
     }
 
