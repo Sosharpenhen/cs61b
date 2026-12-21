@@ -30,7 +30,7 @@ public class ArrayDeque<T> {
             items = a;
         }
 
-        items[size] = item;
+        items[size+1] = item;
         size++;
     }
 
